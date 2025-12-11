@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Home</title>
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="https://ssl.gstatic.com/classroom/favicon.png"
+    />
+    <link rel="stylesheet" href="assets/styles/uv.css" />
+    <link rel="stylesheet" href="assets/styles/particle.css" />
+    <script src="/baremux/index.js"></script>
+    <script src="/epoxy/index.js"></script>
+    <script src="/uv/uv.bundle.js"></script>
+    <script src="/uv/uv.config.js"></script>
+    <script src="/assets/js/main.js"></script>
+    <script src="/sw.js"></script>
+    <script src="assets/js/script.js"></script>
+
+    <script
+      src="https://unpkg.com/@rubynetwork/rammerhead-browser"
+      defer
+    ></script>
+  </head>
+
+  <body>
+    <div class="nav">
+      <div class="left">
+        <a class="navbtn" class="searchbtn" onclick="back()">
+          <ion-icon name="arrow-back-outline"></ion-icon>
+          <a class="navbtn" class="searchbtn" onclick="forward()">
+            <ion-icon name="arrow-forward-outline"></ion-icon>
+          </a>
+          <a class="navbtn" class="searchbtn" onclick="reload()">
+            <ion-icon name="refresh-outline"></ion-icon>
+          </a>
+        </a>
+      </div>
+      <div class="center">
+        <form id="form" class="searchform">
+          <input id="input" class="searchbar" placeholder="search bar" />
+        </form>
+      </div>
+      <div class="right">
+        <a class="navbtn" class="searchbtn" onclick="fullscreen()">
+          <ion-icon name="expand-outline"></ion-icon>
+        </a>
+        <a class="navbtn" class="searchbtn" onclick="exit()">
+          <ion-icon name="close-outline"></ion-icon>
+        </a>
+      </div>
+    </div>
+
+    <div class="container">
+      <div id="hide" class="loadingthing">
+        <div class="dot dot1"></div>
+        <div class="dot dot2"></div>
+        <div class="dot dot3"></div>
+      </div>
+    </div>
+    <div class="loading">
+      <h1 id="loading">LOADING</h1>
+      <p id="loadingMessage">
+        Some sites/games may take a while to load. Hang Tight!
+      </p>
+    </div>
+    <iframe src="" frameborder="0" id="frame"></iframe>
+    <script>
+      document.getElementById("frame").src = localStorage.getItem("url");
+      const frame = document.getElementById("frame");
+      var proxiframe = document.getElementById("frame");
+      function reload() {
+        frame.contentWindow.location.reload();
+        location.reload();
+
+      }
+
+      function back() {
+        frame.contentWindow.history.back();
+      }
+
+      function forward() {
+        frame.contentWindow.history.forward();
+      }
+      function fullscreen() {
+        if (proxiframe.requestFullscreen) {
+          proxiframe.requestFullscreen();
+        } else if (proxiframe.mozRequestFullScreen) {
+          // Firefox
+          proxiframe.mozRequestFullScreen();
+        } else if (proxiframe.webkitRequestFullscreen) {
+          // Chrome, Safari and Opera
+          proxiframe.webkitRequestFullscreen();
+        } else if (proxiframe.msRequestFullscreen) {
+          // IE/Edge
+          proxiframe.msRequestFullscreen();
+        }
+      }
+      function exit() {
+        var link = localStorage.getItem("previous");
+        window.location.href=link;
+      }
+    </script>
+    <canvas id="canvas"></canvas>
+    <script src="assets/js/starback.js"></script>
+    <script>
+      const canvas = document.getElementById("canvas");
+      const starback = new Starback(canvas, {
+        width: document.body.clientWidth,
+        height: document.body.clientHeight,
+        type: "dot",
+        quantity: 150,
+        direction: 255,
+        backgroundColor: ["#0d1d31", "#0c0d13"],
+        randomOpacity: true,
+        starSize: [0, 1],
+        showFps: true,
+      });
+    </script>
+    <script>
+      window.addEventListener("load", function () {
+        const toggleState = localStorage.getItem("toggleState") === "true";
+        if (toggleState) {
+          window.addEventListener("beforeunload", function (e) {
+            e.preventDefault();
+            e.returnValue = "";
+          });
+        }
+      });
+    </script>
+    <script src="/assets/js/main.js"></script>
+
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/ionicons@latest/dist/ionicons/ionicons.esm.js"
+    ></script>
+    <script
+      nomodule
+      src="https://cdn.jsdelivr.net/npm/ionicons@latest/dist/ionicons/ionicons.js"
+    ></script>
+  </body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="https://ssl.gstatic.com/classroom/favicon.png"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="assets/styles/animation.css" />
+    <link rel="stylesheet" href="assets/styles/main.css" />
+    <link rel="stylesheet" href="assets/styles/background.css" />
+    <link rel="stylesheet" href="assets/styles/particle.css" />
+    <link rel="stylesheet" href="assets/styles/loop.css" />
+    <link rel="stylesheet" href="assets/styles/nav.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prefixfree/1.0.7/prefixfree.min.js"></script>
+    <script src="assets/js/script.js"></script>
+    <meta charset="UTF-8" />
+    <title>Home</title>
+  </head>
+  <body onload="forcereload()">
+    <nav class="navbar">
+      <div class="navbar__menu">
+        <div class="navbar__item one">
+          <a href="/" class="navbar__link"
+            ><ion-icon name="home-outline"></ion-icon><span>Home</span></a
+          >
+        </div>
+        <div class="navbar__item two">
+          <a href="p.html" class="navbar__link"
+            ><ion-icon name="search-outline"></ion-icon><span>Proxy</span></a
+          >
+        </div>
+        <div class="navbar__item three">
+          <a href="game.html" class="navbar__link"
+            ><ion-icon name="game-controller-outline"></ion-icon>
+            <span>Games</span></a
+          >
+        </div>
+        <div class="navbar__item four">
+          <a href="app.html" class="navbar__link"
+            ><ion-icon name="apps-outline"></ion-icon><span>Apps</span></a
+          >
+        </div>
+        <div class="navbar__item five">
+          <a href="https://discord.gg/6wQTrrfNcr" class="navbar__link"
+            ><ion-icon name="help-circle-outline"></ion-icon
+            ><span>Help</span></a
+          >
+        </div>
+        <div class="navbar__item six">
+          <a href="setting.html" class="navbar__link"
+            ><ion-icon name="settings-outline"></ion-icon
+            ><span>Settings</span></a
+          >
+        </div>
+      </div>
+    </nav>
+    <div class="center">
+      <h1>Galaxy</h1>
+    </div>
+    <div class="container fluid">
+      <ul>
+        <li></li>
+        <li onclick="window.location.href='https://discord.gg/Dvh2veTWU4'">
+          .gg/Hydra
+        </li>
+        <li onclick="window.location.href='setting.html'">Flexible</li>
+        <li onclick="window.location.href='p.html'">Secure</li>
+        <li onclick="window.location.href='game.html'">Unlimited</li>
+      </ul>
+    </div>
+    <!--BACKGROUNDS-->
+    <canvas id="canvas"></canvas>
+
+    <script src="assets/js/starback.js"></script>
+    <script>
+      const canvas = document.getElementById("canvas");
+      const starback = new Starback(canvas, {
+        width: document.body.clientWidth,
+        height: document.body.clientHeight,
+        type: "dot",
+        quantity: 150,
+        direction: 255,
+        backgroundColor: ["#0d1d31", "#0c0d13"],
+        randomOpacity: true,
+        starSize: [0, 1],
+        showFps: true,
+      });
+    </script>
+    <img src="img/Mountain 2.png" alt="Mountain" />
+    <script type="module" src="assets/js/loop.js"></script>
+    <script src="assets/js/script.js"></script>
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/ionicons@latest/dist/ionicons/ionicons.esm.js"
+    ></script>
+    <script>
+      window.addEventListener("load", function () {
+        const toggleState = localStorage.getItem("toggleState") === "true";
+        if (toggleState) {
+          window.addEventListener("beforeunload", function (e) {
+            e.preventDefault();
+            e.returnValue = "";
+          });
+        }
+      });
+      function checkAutoCloak() {
+        if (localStorage.getItem("autoAB") === null) {
+          localStorage.setItem("autoAB", "true");
+        }
+
+        document.getElementById("toggle").checked =
+          localStorage.getItem("autoAB") === "true";
+
+        if (localStorage.getItem("autoAB") === "true") {
+          ABCloak(true);
+        }
+      }
+      window.onload = checkAutoCloak;
+      document.getElementById("toggle").addEventListener("change", function () {
+        localStorage.setItem("autoAB", this.checked);
+        ABCloak(this.checked);
+      });
+    </script>
+    <script src="assets/js/script.js"></script>
+    <script src="assets/js/setting.js"></script>
+  </body>
+</html>
